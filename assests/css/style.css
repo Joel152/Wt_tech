@@ -1,0 +1,72 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #4CAF50; /* Green */
+    --secondary-color: #FFC107; /* Amber */
+    --dark-color: #333;
+    --light-color: #f4f4f4;
+    --font-family: 'Helvetica Neue', Arial, sans-serif;
+    --box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-family); line-height: 1.6; background: #f9f9f9; color: var(--dark-color); }
+.container { max-width: 1200px; margin: auto; padding: 0 2rem; }
+a { color: var(--primary-color); text-decoration: none; }
+ul { list-style: none; }
+
+/* --- Header & Navigation --- */
+header { background: #fff; box-shadow: var(--box-shadow); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--dark-color); }
+header nav ul { display: flex; }
+header nav ul li { margin-left: 20px; }
+header nav ul li a { color: var(--dark-color); padding: 5px 10px; border-radius: 5px; transition: background-color 0.3s; }
+header nav ul li a:hover { background-color: var(--light-color); }
+
+/* --- Utility & Forms --- */
+.btn { display: inline-block; background: var(--primary-color); color: #fff; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; text-align: center; }
+.form-container { max-width: 600px; margin: 2rem auto; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: var(--box-shadow); }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 5px; }
+.form-group input[type='text'], .form-group input[type='email'], .form-group input[type='password'], .form-group textarea, .form-group input[type='file'] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+.error-box, .success-box { padding: 15px; margin-bottom: 1rem; border-radius: 5px; color: #fff; }
+.error-box { background: #d9534f; }
+.success-box { background: #5cb85c; }
+
+/* --- Homepage: Hero & Recipe Grid --- */
+.hero { text-align: center; padding: 4rem 1rem; background: var(--primary-color); color: #fff; border-radius: 8px; margin-top: 2rem; }
+.hero h1 { margin-bottom: 1rem; }
+.search-container input { width: 60%; padding: 12px; border: none; border-radius: 5px; }
+.recipe-grid { padding: 2rem 0; }
+.recipe-grid h2 { text-align: center; margin-bottom: 2rem; }
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.recipe-card { background: #fff; border-radius: 8px; box-shadow: var(--box-shadow); overflow: hidden; display: flex; flex-direction: column; }
+.recipe-card img { width: 100%; height: 200px; object-fit: cover; }
+.recipe-card .card-content { padding: 1rem; text-align: center; }
+
+/* --- Recipe Detail Page --- */
+.recipe-detail { background: #fff; padding: 2rem; margin-top: 2rem; border-radius: 8px; }
+.recipe-image-large { width: 100%; max-height: 450px; object-fit: cover; border-radius: 8px; margin: 1rem 0; }
+.recipe-body { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-top: 2rem; }
+.ingredients, .instructions { padding: 1rem; }
+.ingredients p, .instructions p { white-space: pre-wrap; } /* Respects line breaks */
+
+/* --- Meal Planner --- */
+.planner-table-container { overflow-x: auto; }
+.meal-planner-table { width: 100%; border-collapse: collapse; margin-top: 2rem; background: #fff; table-layout: fixed; }
+.meal-planner-table th, .meal-planner-table td { border: 1px solid #ddd; padding: 10px; text-align: center; vertical-align: top; }
+.meal-planner-table th { background: var(--dark-color); color: #fff; }
+.planner-slot { min-height: 150px; }
+.meal-content { font-weight: bold; margin-bottom: 10px; min-height: 20px; }
+.meal-actions select, .meal-actions button { width: 100%; margin-top: 5px; padding: 5px; }
+.btn-add-meal { background: var(--secondary-color); color: var(--dark-color); }
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .nav-container { flex-direction: column; }
+    header nav ul { margin-top: 1rem; }
+    .recipe-body { grid-template-columns: 1fr; }
+    .meal-planner-table { font-size: 0.8rem; }
+}
+/* --- Footer --- */
+footer { text-align: center; margin-top: 2rem; padding: 2rem; background: var(--dark-color); margin-top: 9rem; color: #fff; }
